@@ -1,0 +1,539 @@
+.institution-detail {
+  min-height: 100vh;
+  direction: rtl;
+  background: linear-gradient(135deg, #f5f7fa 0%, #dbe4f0 100%);
+  padding-bottom: 60px;
+
+  .institution-header {
+    position: relative;
+    background: transparent;
+    margin-bottom: 34px;
+
+    .cover-image {
+      position: relative;
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+      background-color: #d8dee6;
+      overflow: hidden;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 23, 42, 0.06) 0%,
+          rgba(15, 23, 42, 0.28) 52%,
+          rgba(15, 23, 42, 0.55) 100%
+        );
+      }
+    }
+
+    .header-content {
+      position: relative;
+      max-width: 1200px;
+      margin: -76px auto 0;
+      padding: 0 20px;
+      z-index: 2;
+
+      .back-button {
+        position: absolute;
+        top: -178px;
+        right: 20px;
+        z-index: 5;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        border: none;
+        border-radius: 12px;
+        padding: 11px 18px;
+
+        background: rgba(255, 255, 255, 0.94);
+        color: #111827;
+        font-size: 0.95rem;
+        font-weight: 700;
+
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+        transition: all 0.25s ease;
+
+        svg {
+          flex-shrink: 0;
+        }
+
+        &:hover {
+          background: #ffffff;
+          transform: translateY(-2px);
+          box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+
+      .institution-intro {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+
+        min-height: 168px;
+        padding: 28px 32px;
+
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 24px;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(10px);
+
+        .institution-logo {
+          width: 132px;
+          height: 132px;
+          min-width: 132px;
+
+          display: block;
+          object-fit: cover;
+
+          background: #ffffff;
+          border: 5px solid #ffffff;
+          border-radius: 22px;
+          box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+        }
+
+        .institution-logo--placeholder {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          background: linear-gradient(135deg, #ffffff 0%, #f7f7ff 100%);
+          color: #4f46e5;
+          font-size: 3rem;
+          font-weight: 800;
+          line-height: 1;
+        }
+
+        .intro-text {
+          flex: 1;
+          min-width: 0;
+
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+
+          h1 {
+            width: 100%;
+            margin: 0 0 18px;
+
+            color: #111827;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.45;
+            text-align: right;
+
+            word-break: break-word;
+          }
+
+          .meta-info {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            .activity-field,
+            .location {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 7px;
+
+              padding: 8px 14px;
+              border-radius: 10px;
+
+              background: rgba(79, 70, 229, 0.09);
+              color: #4f46e5;
+              font-size: 0.92rem;
+              font-weight: 700;
+              line-height: 1.4;
+              white-space: nowrap;
+
+              svg {
+                flex-shrink: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .institution-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 24px;
+      align-items: start;
+
+      .main-column {
+        min-width: 0;
+
+        .content-section {
+          margin-bottom: 20px;
+          padding: 28px;
+
+          background: #ffffff;
+          border: 1px solid rgba(226, 232, 240, 0.85);
+          border-radius: 18px;
+          box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+
+          h2 {
+            margin: 0 0 18px;
+            padding-bottom: 14px;
+
+            color: #111827;
+            font-size: 1.35rem;
+            font-weight: 800;
+            text-align: right;
+
+            border-bottom: 1px solid #e5e7eb;
+          }
+
+          .description {
+            margin: 0;
+
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 2;
+            text-align: right;
+          }
+
+          .campaigns-list {
+            display: grid;
+            gap: 16px;
+
+            .campaign-card {
+              padding: 20px;
+
+              background: #ffffff;
+              border: 1px solid #e2e8f0;
+              border-radius: 14px;
+
+              transition: all 0.25s ease;
+
+              &:hover {
+                border-color: #4f46e5;
+                box-shadow: 0 8px 22px rgba(79, 70, 229, 0.13);
+                transform: translateY(-2px);
+              }
+
+              h3 {
+                margin: 0 0 8px;
+
+                color: #111827;
+                font-size: 1.1rem;
+                font-weight: 700;
+                text-align: right;
+              }
+
+              p {
+                margin: 0 0 14px;
+
+                color: #6b7280;
+                line-height: 1.8;
+                text-align: right;
+              }
+
+              .btn-primary {
+                border: none;
+                border-radius: 9px;
+                padding: 9px 18px;
+
+                background: #4f46e5;
+                color: #ffffff;
+                font-weight: 700;
+
+                cursor: pointer;
+                transition: all 0.25s ease;
+
+                &:hover {
+                  background: #4338ca;
+                  transform: translateY(-2px);
+                }
+
+                &:active {
+                  transform: translateY(0);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .sidebar {
+        min-width: 0;
+
+        .info-card {
+          margin-bottom: 20px;
+          padding: 24px;
+
+          background: #ffffff;
+          border: 1px solid rgba(226, 232, 240, 0.85);
+          border-radius: 18px;
+          box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+
+          h3 {
+            margin: 0 0 16px;
+            padding-bottom: 13px;
+
+            color: #111827;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-align: right;
+
+            border-bottom: 1px solid #e5e7eb;
+          }
+
+          .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            .contact-item {
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              justify-content: flex-start;
+              gap: 12px;
+
+              padding: 11px 10px;
+              border-radius: 10px;
+
+              color: #4b5563;
+              text-decoration: none;
+              line-height: 1.7;
+
+              transition: all 0.25s ease;
+              overflow-wrap: anywhere;
+
+              &:hover {
+                background: #f7fafc;
+                color: #4f46e5;
+              }
+
+              svg {
+                color: #4f46e5;
+                flex-shrink: 0;
+              }
+
+              span {
+                min-width: 0;
+              }
+
+              &.address {
+                align-items: flex-start;
+
+                span {
+                  line-height: 1.8;
+                }
+              }
+            }
+          }
+
+          &.stats {
+            .stats-list {
+              display: flex;
+              flex-direction: column;
+              gap: 16px;
+
+              .stat-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                svg {
+                  color: #4f46e5;
+                  flex-shrink: 0;
+                }
+
+                > div {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 4px;
+                  min-width: 0;
+
+                  .label {
+                    color: #6b7280;
+                    font-size: 0.85rem;
+                  }
+
+                  .value {
+                    color: #111827;
+                    font-size: 1.05rem;
+                    font-weight: 800;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .support-button {
+          width: 100%;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+
+          border: none;
+          border-radius: 16px;
+          padding: 15px 24px;
+
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: #ffffff;
+          font-size: 1rem;
+          font-weight: 800;
+
+          cursor: pointer;
+          box-shadow: 0 12px 28px rgba(102, 126, 234, 0.34);
+          transition: all 0.25s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(102, 126, 234, 0.42);
+          }
+
+          &:active {
+            transform: translateY(0);
+          }
+        }
+      }
+
+      @media (max-width: 968px) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .institution-header {
+      .cover-image {
+        height: 230px;
+      }
+
+      .header-content {
+        margin-top: -58px;
+        padding: 0 14px;
+
+        .back-button {
+          top: -152px;
+          right: 14px;
+          padding: 10px 14px;
+        }
+
+        .institution-intro {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          padding: 24px 18px;
+
+          .institution-logo {
+            width: 118px;
+            height: 118px;
+            min-width: 118px;
+          }
+
+          .institution-logo--placeholder {
+            font-size: 2.6rem;
+          }
+
+          .intro-text {
+            align-items: center;
+
+            h1 {
+              font-size: 1.55rem;
+              text-align: center;
+            }
+
+            .meta-info {
+              justify-content: center;
+            }
+          }
+        }
+      }
+    }
+
+    .institution-content {
+      padding: 0 14px 40px;
+
+      .content-grid {
+        gap: 18px;
+
+        .main-column {
+          .content-section {
+            padding: 22px 18px;
+          }
+        }
+
+        .sidebar {
+          .info-card {
+            padding: 22px 18px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* چون error-container در JSX بیرون از institution-detail رندر می‌شود */
+.error-container {
+  min-height: 100vh;
+  direction: rtl;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #dbe4f0 100%);
+
+  p {
+    margin-bottom: 20px;
+    color: #e53e3e;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+
+    background: #4f46e5;
+    color: #ffffff;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}

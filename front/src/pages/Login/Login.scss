@@ -1,0 +1,290 @@
+@use "../../styles/variables" as *;
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  direction: rtl;
+  background: $auth-gradient;
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: $auth-overlay;
+  }
+
+  &__brand {
+    color: $color-surface;         // #fff
+    font-size: 40px;
+    font-weight: 900;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+  }
+}
+
+.login-card {
+  width: 424px;
+  height: 628px;
+  padding: 41px;
+  border-radius: 35px;
+  background: $auth-bg;
+  box-shadow: $shadow-md;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 8px;
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: $auth-label;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: $color-muted;
+      line-height: 1.8;
+    }
+  }
+
+  &__footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: $auth-link;
+
+    span {
+      color: $color-text;
+    }
+
+    a {
+      margin-right: 6px;
+      color: $auth-link;
+      text-decoration: none;
+      font-weight: 700;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    label {
+      font-size: 20px;
+      font-weight: 700;
+      color: $auth-label;
+      text-align: center;
+      width: 342px;
+    }
+
+    input {
+      width: 342px;
+      height: 58px;
+      border-radius: $radius-md;
+      border: 1.5px solid $auth-border;
+      background: $auth-input-bg;
+      padding: 0 16px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+
+      &::placeholder {
+        color: $fills;
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 2px $auth-focus;
+      }
+    }
+  }
+
+  .password-field {
+    position: relative;
+    width: 342px;
+
+    input {
+      width: 100%;
+      height: 58px;
+      padding-left: 46px;
+      border-radius: $radius-md;
+      border: 1.5px solid $auth-border;
+      background: $auth-input-bg;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+
+      &:focus {
+        box-shadow: 0 0 0 2px $auth-focus;
+      }
+    }
+
+    &__toggle {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: 0;
+      background: transparent;
+      border-radius: $radius-sm;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: $color-muted;
+
+      &:hover {
+        background: rgba($auth-focus, 0.12);
+        color: $auth-focus;
+      }
+    }
+  }
+
+  &__link {
+    font-size: 18px;
+    font-weight: 700;
+    color: $auth-link;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $auth-label;
+    }
+  }
+
+  &__error {
+    width: 342px;
+    margin: 0;
+    font-size: 13px;
+    color: $auth-error-txt;
+    background: $auth-error-bg;
+    border: 1px solid lighten(#dc2626, 30%);
+    padding: 10px 12px;
+    border-radius: $radius-sm;
+    text-align: center;
+  }
+
+  &__submit {
+    width: 176px;
+    height: 57px;
+    border: 2px solid $auth-btn-brd;
+    border-radius: 21px;
+    background: $auth-btn-bg;
+    color: $auth-btn-txt;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.2s, transform 0.1s;
+
+    &:hover:not(:disabled) { opacity: 0.85; }
+    &:active:not(:disabled) { transform: scale(0.98); }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ── Responsive ──────────────────────────────────────────
+@media (max-width: 460px) {
+  .login-page {
+    align-items: flex-end;
+    padding: 24px 16px 60px;
+
+    &__brand {
+      align-self: center;
+    }
+  }
+
+  .login-card {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    padding: 28px 20px;
+  }
+
+  .login-form {
+    gap: 20px;
+
+    &__group {
+      label {
+        font-size: 17px;
+        width: 100%;
+      }
+      input {
+        width: 100%;
+        height: 52px;
+        border-radius: 14px;
+      }
+    }
+
+    .password-field { width: 100%; }
+    &__error { width: 100%; }
+
+    &__submit {
+      width: 150px;
+      height: 50px;
+      font-size: 18px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .login-page { padding-bottom: 48px; }
+
+  .login-form {
+    &__group input {
+      height: 48px;
+      font-size: 14px;
+    }
+
+    &__submit {
+      width: 135px;
+      height: 46px;
+      font-size: 16px;
+    }
+  }
+}
+.login-form__success {
+  color: #69db7c;
+  font-size: 0.875rem;
+  text-align: center;
+  background: rgba(105, 219, 124, 0.1);
+  border: 1px solid rgba(105, 219, 124, 0.3);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin: 0;
+}

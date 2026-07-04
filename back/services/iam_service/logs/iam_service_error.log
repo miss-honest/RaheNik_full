@@ -1,0 +1,57 @@
+2026-06-25 00:32:11 | ERROR | app.services1.auth_services.login_service:authenticate_user:37 | User with email zrastgoo02@gmail.com does not exist
+2026-06-25 00:32:11 | ERROR | app.core.database:get_db:40 | DB error: 400: User does not exist
+2026-06-25 00:32:26 | ERROR | app.services1.auth_services.email_service:send_email:62 | Email sending failed | to=zrastgoo02@gmail.com | error=[Errno 11001] getaddrinfo failed
+2026-06-25 00:32:26 | ERROR | app.services1.auth_services.otp_service:send_otp:63 | Email sending failed for zrastgoo02@gmail.com: [Errno 11001] getaddrinfo failed
+2026-06-25 00:33:23 | ERROR | app.core.database:get_db:40 | DB error: 429: OTP already sent. Please wait before requesting again.
+2026-06-25 00:33:55 | ERROR | app.services1.auth_services.email_service:send_email:62 | Email sending failed | to=zrastgoo02@gmail.com | error=[Errno 11001] getaddrinfo failed
+2026-06-25 00:33:55 | ERROR | app.services1.auth_services.otp_service:send_otp:63 | Email sending failed for zrastgoo02@gmail.com: [Errno 11001] getaddrinfo failed
+2026-06-25 00:35:09 | ERROR | app.core.database:get_db:40 | DB error: 429: OTP already sent. Please wait before requesting again.
+2026-06-25 00:37:14 | ERROR | app.core.circuit_breaker:record_failure:98 | Circuit breaker OPENED | service=email_service | recovery_timeout=120s
+2026-06-25 00:37:14 | ERROR | app.services1.auth_services.email_service:send_email:62 | Email sending failed | to=zrastgoo02@gmail.com | error=[Errno 11001] getaddrinfo failed
+2026-06-25 00:37:14 | ERROR | app.services1.auth_services.otp_service:send_otp:63 | Email sending failed for zrastgoo02@gmail.com: [Errno 11001] getaddrinfo failed
+2026-06-25 00:40:41 | ERROR | app.core.database:get_db:40 | DB error: 429: {'message': 'Too many OTP resend requests. Please try again later.', 'limit': 3, 'retry_after_seconds': 3162}
+2026-06-25 00:40:48 | ERROR | app.core.database:get_db:40 | DB error: 429: {'message': 'Too many OTP resend requests. Please try again later.', 'limit': 3, 'retry_after_seconds': 3155}
+2026-06-25 00:40:53 | ERROR | app.core.database:get_db:40 | DB error: 429: {'message': 'Too many OTP resend requests. Please try again later.', 'limit': 3, 'retry_after_seconds': 3150}
+2026-06-25 01:02:40 | ERROR | app.services1.auth_services.login_service:authenticate_user:37 | User with email z.rastgoo.02@gmail.com does not exist
+2026-06-25 01:02:40 | ERROR | app.core.database:get_db:40 | DB error: 400: User does not exist
+2026-06-26 13:35:16 | ERROR | app.services1.auth_services.login_service:authenticate_user:37 | User with email zrastgoo02@gmail.com does not exist
+2026-06-26 13:35:16 | ERROR | app.core.database:get_db:40 | DB error: 400: User does not exist
+2026-06-26 17:15:37 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-26 17:15:37 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-26 17:15:37 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-26 17:15:37 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-26 17:16:13 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-26 17:16:13 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-26 17:16:13 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-26 17:16:13 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-27 13:58:17 | ERROR | app.services1.auth_services.login_service:authenticate_user:37 | User with email mahdieh.hosseini382@gmail.com does not exist
+2026-06-27 13:58:17 | ERROR | app.core.database:get_db:40 | DB error: 400: User does not exist
+2026-06-27 13:58:25 | ERROR | app.services1.auth_services.login_service:authenticate_user:37 | User with email mahdieh.hosseini1378@gmail.com does not exist
+2026-06-27 13:58:25 | ERROR | app.core.database:get_db:40 | DB error: 400: User does not exist
+2026-06-28 17:33:54 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-28 17:33:54 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-28 17:33:54 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-28 17:33:54 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-06-30 22:04:41 | ERROR | app.services1.auth_services.login_service:authenticate_user:37 | User with email mahdieh.hosseini1378@gmail.com does not exist
+2026-06-30 22:04:41 | ERROR | app.core.database:get_db:40 | DB error: 400: User does not exist
+2026-07-01 01:24:41 | ERROR | app.core.database:get_db:40 | DB error: 400: رمز عبور باید شامل یک کاراکتر خاص مثل @, #, !, % باشد.
+2026-07-01 01:25:29 | ERROR | app.core.database:get_db:40 | DB error: 400: User already exists
+2026-07-01 01:26:13 | ERROR | app.core.database:get_db:40 | DB error: 400: User already exists
+2026-07-01 18:45:45 | ERROR | app.core.database:get_db:40 | DB error: 400: Invalid OTP
+2026-07-01 18:46:04 | ERROR | app.core.database:get_db:40 | DB error: 400: Invalid OTP
+2026-07-01 22:03:53 | ERROR | app.services1.auth_services.login_service:authenticate_user:92 | Invalid password for user email sadeghizahra1307@gmail.com
+2026-07-01 22:03:53 | ERROR | app.core.database:get_db:40 | DB error: 401: Incorrect email or password
+2026-07-01 23:49:49 | ERROR | app.services1.auth_services.login_service:authenticate_user:37 | User with email mahdieh.hosseini1378@gmail.com does not exist
+2026-07-01 23:49:49 | ERROR | app.core.database:get_db:40 | DB error: 400: User does not exist
+2026-07-02 01:13:31 | ERROR | app.services1.auth_services.login_service:authenticate_user:92 | Invalid password for user email zrastgoo02@gmail.com
+2026-07-02 01:13:31 | ERROR | app.core.database:get_db:40 | DB error: 401: Incorrect email or password
+2026-07-02 03:27:11 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-07-02 03:27:11 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-07-02 03:27:11 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-07-02 03:27:11 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-07-02 04:05:26 | ERROR | app.services1.auth_services.login_service:authenticate_user:92 | Invalid password for user email mahdieh.hosseini382@gmail.com
+2026-07-02 04:05:26 | ERROR | app.core.database:get_db:40 | DB error: 401: Incorrect email or password
+2026-07-02 10:25:34 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-07-02 10:25:34 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-07-02 10:25:34 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired
+2026-07-02 10:25:34 | ERROR | app.core.database:get_db:40 | DB error: 401: Token expired

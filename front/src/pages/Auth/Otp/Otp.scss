@@ -1,0 +1,191 @@
+@use "../../../styles/variables" as *;
+
+.otp-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  direction: rtl;
+  background: $auth-gradient;
+}
+
+.otp-card {
+  width: 424px;
+  height: 628px;
+  background: $auth-bg;
+  border-radius: $radius-lg;        // 20px → اگه 35 می‌خوای: 35px
+  padding: 41px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  box-sizing: border-box;
+  box-shadow: $shadow-md;
+}
+
+.otp-card__label {
+  font-size: 20px;
+  font-weight: 700;
+  color: $auth-label;
+  margin: 0;
+  text-align: center;
+}
+
+.otp-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.otp-inputs {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+  direction: ltr;
+}
+
+.otp-input {
+  width: 60px;
+  height: 70px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  border: none;
+  border-radius: $radius-md;        // 14px
+  background: $auth-input-bg;
+  color: $auth-label;               // $dark-blue
+  outline: none;
+  transition: box-shadow 0.2s;
+
+  &:focus {
+    box-shadow: 0 0 0 2px $auth-focus;
+  }
+
+  &--error {
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.7) !important;
+  }
+}
+
+.otp-button {
+  width: 176px;
+  height: 57px;
+  padding: 0;
+  background: $auth-btn-bg;
+  color: $auth-btn-txt;
+  font-size: 24px;
+  font-weight: 700;
+  border: 1.5px solid $auth-btn-brd;
+  border-radius: 21px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    opacity: 0.88;
+  }
+}
+
+.otp-form__error {
+  color: $auth-error-txt;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  background: $auth-error-bg;
+  border-radius: $radius-sm;
+  padding: 8px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.otp-form__hint {
+  color: $auth-hint-txt;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  background: $auth-hint-bg;
+  border-radius: $radius-sm;
+  padding: 8px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.otp-resend {
+  background: none;
+  border: none;
+  color: $auth-link;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+// ── Responsive ──────────────────────────────────────────
+@media (max-width: 460px) {
+  .otp-card {
+    width: 100%;
+    height: auto;
+    min-height: unset;
+    border-radius: 24px;
+    padding: 28px 20px;
+    gap: 20px;
+  }
+
+  .otp-card__label { font-size: 17px; }
+
+  .otp-input {
+    width: 50px;
+    height: 60px;
+    font-size: 20px;
+    border-radius: 14px;
+  }
+
+  .otp-inputs { gap: 14px; }
+
+  .otp-button {
+    width: 150px;
+    height: 50px;
+    font-size: 20px;
+    border-radius: 17px;
+  }
+
+  .otp-resend { font-size: 16px; }
+
+  .otp-form__error,
+  .otp-form__hint {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .otp-input {
+    width: 44px;
+    height: 54px;
+    font-size: 18px;
+  }
+
+  .otp-inputs { gap: 10px; }
+
+  .otp-button {
+    width: 135px;
+    height: 46px;
+    font-size: 18px;
+  }
+}
